@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -33,7 +32,7 @@ class AuthController extends Controller
         ]);
 
         $usuario = User::where('email', $dados['email'])->first();
-        if (! $usuario || ! Hash::check($dados['senha'], $usuario->senha)) {
+        if (! $usuario || ! password_verify($dados['senha'], $usuario->senha)) {
             return response()->json([
                 'mensagem' => 'E-mail ou senha inválidos',
             ], 401);
