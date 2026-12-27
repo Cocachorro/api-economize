@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\TransacaoController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -25,10 +26,17 @@ Route::prefix('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
     });
 });
-
-Route::middleware('auth:sanctum')->prefix('categorias')->group(function () {
-    Route::get('/', [CategoriaController::class, 'index']);
-    Route::post('/', [CategoriaController::class, 'store']);
-    Route::put('/{id}', [CategoriaController::class, 'update'])->whereNumber('id');
-    Route::delete('/{id}', [CategoriaController::class, 'destroy'])->whereNumber('id');
+Route::middleware('auth:sanctum')->group(function (){
+    Route::prefix('categorias')->group(function () {
+        Route::get('/', [CategoriaController::class, 'index']);
+        Route::post('/', [CategoriaController::class, 'store']);
+        Route::put('/{id}', [CategoriaController::class, 'update'])->whereNumber('id');
+        Route::delete('/{id}', [CategoriaController::class, 'destroy'])->whereNumber('id');
+    });
+    Route::prefix('transacoes')->group(function () {
+        Route::get('/', [TransacaoController::class, 'index']);
+        Route::post('/', [TransacaoController::class, 'store']);
+        Route::put('/{id}', [TransacaoController::class, 'update'])->whereNumber('id');
+        Route::delete('/{id}', [TransacaoController::class, 'destroy'])->whereNumber('id');
+    });
 });

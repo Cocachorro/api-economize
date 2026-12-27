@@ -16,7 +16,6 @@ class Transacao extends Model
 
     public $timestamps = false;
 
-    #[Override]
     protected function casts(): array
     {
         return [
