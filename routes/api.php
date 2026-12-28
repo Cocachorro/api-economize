@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TransacaoController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -26,7 +27,7 @@ Route::prefix('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
     });
 });
-Route::middleware('auth:sanctum')->group(function (){
+Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('categorias')->group(function () {
         Route::get('/', [CategoriaController::class, 'index']);
         Route::post('/', [CategoriaController::class, 'store']);
@@ -38,5 +39,8 @@ Route::middleware('auth:sanctum')->group(function (){
         Route::post('/', [TransacaoController::class, 'store']);
         Route::put('/{id}', [TransacaoController::class, 'update'])->whereNumber('id');
         Route::delete('/{id}', [TransacaoController::class, 'destroy'])->whereNumber('id');
+    });
+    Route::prefix('dashboard')->group(function () {
+        Route::get('/resumo', [DashboardController::class, 'dashboard']);
     });
 });
